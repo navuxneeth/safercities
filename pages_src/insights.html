@@ -1,0 +1,51 @@
+<!-- {"title": "Insights", "description": "Patterns in citizen reports and Pune's public data, by ward and by type, with a list of the most requested fixes.", "nav": "insights", "scripts": ["js/insights.js"]} -->
+    <div class="wrap section">
+      <h1 data-i18n="ins.title">Insights</h1>
+      <p class="lead muted" data-i18n="ins.lead">What people are reporting, where, and how it lines up with the city's own data. Use it to decide what to fix first.</p>
+
+      <section class="section" aria-labelledby="fix-h">
+        <h2 id="fix-h" data-i18n="ins.fixes">Most requested fixes</h2>
+        <p class="muted small" data-i18n="ins.fixes.p">Reports of the same kind within about 150 metres are grouped into one fix. More reports means more people affected.</p>
+        <div id="fixes"></div>
+      </section>
+
+      <section class="section grid two" aria-label="Reports by type and ward">
+        <div class="card">
+          <h2 data-i18n="ins.bytype">Reports by type</h2>
+          <div class="bars" id="by-type"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ins.byward">Wards with the most reports</h2>
+          <div class="bars" id="by-ward"></div>
+        </div>
+      </section>
+
+      <section class="section grid two" aria-label="City data patterns">
+        <div class="card">
+          <h2 data-i18n="ins.footpath">Lowest share of roads with usable footpaths</h2>
+          <p class="small muted" data-i18n="ins.footpath.p">PMC figures by ward, 2017. These are the oldest numbers on this site. They need a fresh survey.</p>
+          <div class="bars" id="low-footpath"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ins.notoilet">Wards with many bus stops and few listed toilets</h2>
+          <p class="small muted" data-i18n="ins.notoilet.p">Bus stops per public toilet in the PMC Dec 2025 list. A high number means people waiting for buses have few places to go.</p>
+          <div class="bars" id="stops-per-toilet"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="table-h">
+        <h2 id="table-h" data-i18n="ins.table">All 76 wards</h2>
+        <p class="small muted" data-i18n="ins.table.p">Ward lines are the 2012 to 2017 boundaries, because PMC publishes its footpath figures for those wards. Tap a column name to sort.</p>
+        <div class="btn-row" style="margin-bottom:0.8rem">
+          <button class="btn secondary" type="button" id="dl-wards" data-i18n="ins.dl.wards">Download ward table (CSV)</button>
+          <button class="btn secondary" type="button" id="dl-reports" data-i18n="ins.dl.reports">Download all reports (CSV)</button>
+        </div>
+        <div class="table-wrap">
+          <table id="ward-table">
+            <caption class="visually-hidden">Ward table: footpaths, toilets, bus stops, signals and reports</caption>
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>

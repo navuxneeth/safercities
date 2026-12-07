@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safer Cities Pune: report what makes a street feel unsafe</title>
+  <meta name="description" content="A free citizen tool for Pune. Report a dark streetlight, a broken footpath or an unsafe bus stop, and see where fixes are needed most.">
+  <meta name="theme-color" content="#0b6e66">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/home.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#0b6e66"/><path d="M12 27V12a5 5 0 0 1 5-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 7h6l-1.6 4.2h-2.8z" fill="#f6c17a"/><path d="M22.5 13.5l-3 6.5M22.5 13.5l3 6.5" stroke="#f6c17a" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M8 27h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="brand">Safer Cities Pune</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/" aria-current="page" data-i18n="nav.home">Home</a></li>
+        <li><a href="/report" data-i18n="nav.report">Report</a></li>
+        <li><a href="/map" data-i18n="nav.map">Map</a></li>
+        <li><a href="/insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="/data" data-i18n="nav.data">Data</a></li>
+        <li><a href="/about" data-i18n="nav.about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n="home.title">Help make Pune's streets safer to walk, day and night.</h1>
+        <p class="lead" data-i18n="home.lead">Report a dark streetlight, a broken footpath, a dark bus stop or a missing toilet in under a minute. Every report goes on a public map, next to the city's own data, so planners and neighbours can see what to fix first.</p>
+        <div class="btn-row">
+          <a class="btn big" href="/report" data-i18n="home.cta">Report something</a>
+          <a class="btn big secondary" href="/map" data-i18n="home.seemap">See the map</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="counts-h">
+      <div class="wrap">
+        <h2 id="counts-h" data-i18n="home.counts">Right now</h2>
+        <div class="grid stats" id="counts" aria-live="polite">
+          <div class="stat"><span class="num" id="c-total">...</span><span class="label" data-i18n="home.c.total">reports from citizens</span></div>
+          <div class="stat"><span class="num" id="c-week">...</span><span class="label" data-i18n="home.c.week">in the last 7 days</span></div>
+          <div class="stat"><span class="num" id="c-toilets">...</span><span class="label" data-i18n="home.c.toilets">public toilets on the map (PMC data)</span></div>
+          <div class="stat"><span class="num" id="c-stops">...</span><span class="label" data-i18n="home.c.stops">bus stops on the map (PMPML data)</span></div>
+        </div>
+        <p class="note small" id="not-live" hidden data-i18n="home.notlive">Reporting is not switched on yet. The map and the city data already work.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2 data-i18n="home.why.h">Why fix streets, not warn people</h2>
+          <p data-i18n="home.why.p">A map of "unsafe areas" tells women where not to go. We think the street should change instead. Light, footpaths, toilets, people around and safe crossings make a place feel safe for everyone.</p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="home.how.h">How it works</h2>
+          <p data-i18n="home.how.p">You take a photo, confirm the spot, pick what is wrong. The report shows up on the map and in the insights, grouped by ward. Anyone can download the data and take it to their corporator or ward office.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.notgov">A citizen project. This is not an official Pune Municipal Corporation website, and reports here do not file a complaint with PMC.</p>
+      <p><span data-i18n="footer.emergency">In danger right now? Call 112.</span> <a href="/about#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

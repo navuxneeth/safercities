@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data | Safer Cities Pune</title>
+  <meta name="description" content="Every public dataset used on Safer Cities Pune, with its source, date and download links.">
+  <meta name="theme-color" content="#0b6e66">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/data.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#0b6e66"/><path d="M12 27V12a5 5 0 0 1 5-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 7h6l-1.6 4.2h-2.8z" fill="#f6c17a"/><path d="M22.5 13.5l-3 6.5M22.5 13.5l3 6.5" stroke="#f6c17a" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M8 27h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="brand">Safer Cities Pune</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/" data-i18n="nav.home">Home</a></li>
+        <li><a href="/report" data-i18n="nav.report">Report</a></li>
+        <li><a href="/map" data-i18n="nav.map">Map</a></li>
+        <li><a href="/insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="/data" aria-current="page" data-i18n="nav.data">Data</a></li>
+        <li><a href="/about" data-i18n="nav.about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap section">
+      <h1 data-i18n="data.title">Data</h1>
+      <p class="lead muted" data-i18n="data.lead">Every dataset on this site, where it came from, how old it is, and what we changed. Download the original file or our cleaned version.</p>
+      <p class="note small" data-i18n="data.rules">We never add made-up points. If a file has no usable locations, its layer stays marked "coming soon" until real data is found. Points that fall outside Pune are removed and counted below.</p>
+
+      <section class="section" aria-labelledby="dsets">
+        <h2 id="dsets" data-i18n="data.sets">Public datasets</h2>
+        <div class="grid two" id="datasets"><p class="muted">Loading...</p></div>
+      </section>
+
+      <section class="section" aria-labelledby="reps">
+        <h2 id="reps" data-i18n="data.reports">Citizen reports</h2>
+        <p data-i18n="data.reports.p">Reports are stored in a free Supabase database. Anyone can download them as a CSV from the Insights page. Each row has the type, the note, the pin location, the date and a link to the photo. We never publish anything that identifies the person who sent it.</p>
+        <p><a class="btn secondary" href="/insights#table-h" data-i18n="data.reports.btn">Go to downloads</a></p>
+      </section>
+
+      <section class="section" aria-labelledby="how">
+        <h2 id="how" data-i18n="data.how">How the files are cleaned</h2>
+        <p data-i18n="data.how.p">A small script in the project's code, scripts/build_data.py, reads each original file and writes a smaller cleaned file. Anyone can run it again and get the same result.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.notgov">A citizen project. This is not an official Pune Municipal Corporation website, and reports here do not file a complaint with PMC.</p>
+      <p><span data-i18n="footer.emergency">In danger right now? Call 112.</span> <a href="/about#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

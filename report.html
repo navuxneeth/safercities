@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report something | Safer Cities Pune</title>
+  <meta name="description" content="Report a dark streetlight, broken footpath, unsafe bus stop, missing toilet or unsafe crossing in Pune.">
+  <meta name="theme-color" content="#0b6e66">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/vendor/leaflet.js" defer></script>
+  <script src="/js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#0b6e66"/><path d="M12 27V12a5 5 0 0 1 5-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 7h6l-1.6 4.2h-2.8z" fill="#f6c17a"/><path d="M22.5 13.5l-3 6.5M22.5 13.5l3 6.5" stroke="#f6c17a" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M8 27h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="brand">Safer Cities Pune</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/" data-i18n="nav.home">Home</a></li>
+        <li><a href="/report" aria-current="page" data-i18n="nav.report">Report</a></li>
+        <li><a href="/map" data-i18n="nav.map">Map</a></li>
+        <li><a href="/insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="/data" data-i18n="nav.data">Data</a></li>
+        <li><a href="/about" data-i18n="nav.about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap section">
+      <div class="report">
+        <h1 data-i18n="report.title">Report something</h1>
+        <p class="muted" data-i18n="report.intro">Four quick steps. No login. Please don't photograph people's faces or vehicle number plates.</p>
+        <p class="note small" id="offline-note" hidden data-i18n="report.notlive">Reporting is not switched on yet, so this form can't send. You can still try the steps.</p>
+
+        <form id="report-form" novalidate>
+          <section class="step" aria-labelledby="s1">
+            <h2 id="s1"><span class="step-num" aria-hidden="true">1</span><span data-i18n="report.s1">Add a photo</span></h2>
+            <div class="photo-pick">
+              <input type="file" id="photo" accept="image/*" capture="environment">
+              <label for="photo" class="btn secondary" id="photo-btn" data-i18n="report.photo.btn">Take or choose a photo</label>
+              <img id="photo-preview" class="photo-preview" alt="Your photo" hidden>
+              <p class="small muted" data-i18n="report.photo.note">We shrink the photo and remove its hidden data (camera, time, GPS) on your phone before it is sent.</p>
+              <button type="button" class="linkish" id="skip-photo" aria-pressed="false" data-i18n="report.photo.skip">It isn't safe to take a photo here. Skip it.</button>
+            </div>
+          </section>
+
+          <section class="step" aria-labelledby="s2">
+            <h2 id="s2"><span class="step-num" aria-hidden="true">2</span><span data-i18n="report.s2">Confirm the spot</span></h2>
+            <p class="small muted" id="loc-status" aria-live="polite" data-i18n="report.loc.wait">Finding your location...</p>
+            <div id="pin-map" class="pin-map" role="application" aria-label="Map. Drag the pin, or tap the map, to set the exact spot."></div>
+            <p class="small muted" data-i18n="report.loc.hint">Drag the pin or tap the map to move it. Only this pin is saved.</p>
+            <button type="button" class="btn secondary" id="locate-btn" data-i18n="report.loc.btn">Use my location</button>
+          </section>
+
+          <section class="step" aria-labelledby="s3">
+            <h2 id="s3"><span class="step-num" aria-hidden="true">3</span><span data-i18n="report.s3">What is wrong?</span></h2>
+            <fieldset class="types" id="types">
+              <legend class="visually-hidden" data-i18n="report.s3">What is wrong?</legend>
+            </fieldset>
+          </section>
+
+          <section class="step" aria-labelledby="s4">
+            <h2 id="s4"><span class="step-num" aria-hidden="true">4</span><span data-i18n="report.s4">Add a note (optional)</span></h2>
+            <label for="note" class="visually-hidden" data-i18n="report.s4">Add a note (optional)</label>
+            <textarea id="note" rows="3" maxlength="280" placeholder="Example: light near the gate has been off for two weeks"></textarea>
+            <p class="small muted"><span id="note-count">0</span>/280</p>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+          </section>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn big" id="submit-btn" data-i18n="report.submit">Send report</button>
+          <p class="status-line small muted" id="submit-status" aria-live="polite"></p>
+        </form>
+
+        <section id="done" class="step" hidden tabindex="-1" aria-labelledby="done-h">
+          <h2 id="done-h" data-i18n="report.done.h">Thank you. Your report is on the map.</h2>
+          <p data-i18n="report.done.p">This does not file an official complaint. To also tell the city, use PMC Care, the corporation's own complaint system.</p>
+          <div class="btn-row">
+            <a class="btn" id="done-map" href="/map" data-i18n="report.done.map">See it on the map</a>
+            <a class="btn secondary" href="/report" data-i18n="report.done.again">Report another</a>
+            <a class="btn secondary" href="https://www.pmc.gov.in/" rel="noopener" data-i18n="report.done.pmc">Go to PMC website (PMC Care)</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.notgov">A citizen project. This is not an official Pune Municipal Corporation website, and reports here do not file a complaint with PMC.</p>
+      <p><span data-i18n="footer.emergency">In danger right now? Call 112.</span> <a href="/about#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!-- {"title": "Report something", "description": "Report a dark streetlight, broken footpath, unsafe bus stop, missing toilet or unsafe crossing in Pune.", "nav": "report", "leaflet": true, "scripts": ["js/report.js"]} -->
+    <div class="wrap section">
+      <div class="report">
+        <h1 data-i18n="report.title">Report something</h1>
+        <p class="muted" data-i18n="report.intro">Four quick steps. No login. Please don't photograph people's faces or vehicle number plates.</p>
+        <p class="note small" id="offline-note" hidden data-i18n="report.notlive">Reporting is not switched on yet, so this form can't send. You can still try the steps.</p>
+
+        <form id="report-form" novalidate>
+          <section class="step" aria-labelledby="s1">
+            <h2 id="s1"><span class="step-num" aria-hidden="true">1</span><span data-i18n="report.s1">Add a photo</span></h2>
+            <div class="photo-pick">
+              <input type="file" id="photo" accept="image/*" capture="environment">
+              <label for="photo" class="btn secondary" id="photo-btn" data-i18n="report.photo.btn">Take or choose a photo</label>
+              <img id="photo-preview" class="photo-preview" alt="Your photo" hidden>
+              <p class="small muted" data-i18n="report.photo.note">We shrink the photo and remove its hidden data (camera, time, GPS) on your phone before it is sent.</p>
+              <button type="button" class="linkish" id="skip-photo" aria-pressed="false" data-i18n="report.photo.skip">It isn't safe to take a photo here. Skip it.</button>
+            </div>
+          </section>
+
+          <section class="step" aria-labelledby="s2">
+            <h2 id="s2"><span class="step-num" aria-hidden="true">2</span><span data-i18n="report.s2">Confirm the spot</span></h2>
+            <p class="small muted" id="loc-status" aria-live="polite" data-i18n="report.loc.wait">Finding your location...</p>
+            <div id="pin-map" class="pin-map" role="application" aria-label="Map. Drag the pin, or tap the map, to set the exact spot."></div>
+            <p class="small muted" data-i18n="report.loc.hint">Drag the pin or tap the map to move it. Only this pin is saved.</p>
+            <button type="button" class="btn secondary" id="locate-btn" data-i18n="report.loc.btn">Use my location</button>
+          </section>
+
+          <section class="step" aria-labelledby="s3">
+            <h2 id="s3"><span class="step-num" aria-hidden="true">3</span><span data-i18n="report.s3">What is wrong?</span></h2>
+            <fieldset class="types" id="types">
+              <legend class="visually-hidden" data-i18n="report.s3">What is wrong?</legend>
+            </fieldset>
+          </section>
+
+          <section class="step" aria-labelledby="s4">
+            <h2 id="s4"><span class="step-num" aria-hidden="true">4</span><span data-i18n="report.s4">Add a note (optional)</span></h2>
+            <label for="note" class="visually-hidden" data-i18n="report.s4">Add a note (optional)</label>
+            <textarea id="note" rows="3" maxlength="280" placeholder="Example: light near the gate has been off for two weeks"></textarea>
+            <p class="small muted"><span id="note-count">0</span>/280</p>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+          </section>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn big" id="submit-btn" data-i18n="report.submit">Send report</button>
+          <p class="status-line small muted" id="submit-status" aria-live="polite"></p>
+        </form>
+
+        <section id="done" class="step" hidden tabindex="-1" aria-labelledby="done-h">
+          <h2 id="done-h" data-i18n="report.done.h">Thank you. Your report is on the map.</h2>
+          <p data-i18n="report.done.p">This does not file an official complaint. To also tell the city, use PMC Care, the corporation's own complaint system.</p>
+          <div class="btn-row">
+            <a class="btn" id="done-map" href="/map" data-i18n="report.done.map">See it on the map</a>
+            <a class="btn secondary" href="/report" data-i18n="report.done.again">Report another</a>
+            <a class="btn secondary" href="https://www.pmc.gov.in/" rel="noopener" data-i18n="report.done.pmc">Go to PMC website (PMC Care)</a>
+          </div>
+        </section>
+      </div>
+    </div>

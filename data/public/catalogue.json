@@ -1,0 +1,110 @@
+[
+ {
+  "title": "Public toilets",
+  "source": "Pune Municipal Corporation, toilet locations list (file dated Dec 2025)",
+  "raw": "data/raw/pmc-toilet-locations-dec-2025.xlsx",
+  "date": "Dec 2025",
+  "dropped": "0 rows without coordinates, 1 rows outside Pune",
+  "note": "The file only names toilets as 'facility N'. No opening hours, gender or condition.",
+  "id": "toilets",
+  "file": "data/public/toilets.json",
+  "count": 547
+ },
+ {
+  "title": "Bus stops (PMPML)",
+  "source": "PMPML route and stop list (Route Master plus stop sheet)",
+  "raw": "data/raw/pmpml-routes-and-stops.xlsx",
+  "date": "Not stated in the file",
+  "dropped": "1089 stop rows outside the Pune area box (PMPML also serves PCMC and beyond)",
+  "note": "Stop names are in Marathi as in the source. One stop row per route was merged into one point per stop.",
+  "id": "bus-stops",
+  "file": "data/public/bus-stops.json",
+  "count": 5377
+ },
+ {
+  "title": "Traffic signals",
+  "source": "Pune Municipal Corporation, traffic details (traffic signal sheet)",
+  "raw": "data/raw/pmc-traffic-signals.xlsx",
+  "date": "Not stated in the file",
+  "dropped": "0 rows outside Pune",
+  "id": "signals",
+  "file": "data/public/signals.json",
+  "count": 156
+ },
+ {
+  "title": "Civic facilities",
+  "source": "Pune Municipal Corporation, details of facilities with latitude and longitude",
+  "raw": "data/raw/pmc-facilities-with-lat-long.xlsx",
+  "date": "Not stated in the file",
+  "dropped": "0 rows without usable coordinates",
+  "note": "Mixed list: auditoriums, markets, swimming pools, water works, octroi points, a few CCTV points.",
+  "id": "facilities",
+  "file": "data/public/facilities.json",
+  "count": 160
+ },
+ {
+  "title": "Government offices",
+  "source": "Pune Municipal Corporation, government offices list",
+  "raw": "data/raw/pmc-government-offices.xlsx",
+  "date": "Not stated in the file",
+  "dropped": "0 rows outside Pune",
+  "id": "gov-offices",
+  "file": "data/public/gov-offices.json",
+  "count": 143
+ },
+ {
+  "title": "Fire stations",
+  "source": "Pune Municipal Corporation, list of fire brigade offices",
+  "raw": "data/raw/pmc-fire-stations.xlsx",
+  "date": "Not stated in the file",
+  "dropped": "0 rows without usable coordinates",
+  "id": "fire-stations",
+  "file": "data/public/fire-stations.json",
+  "count": 24
+ },
+ {
+  "id": "wards-2012",
+  "file": "data/public/wards-2012.geojson",
+  "count": 76,
+  "title": "Electoral wards (prabhags), 2012 to 2017 boundaries, with road and footpath figures",
+  "source": "Boundaries: DataMeet Pune chapter (Municipal_Spatial_Data, CC BY-SA 2.5 India), scraped from the State Election Commission ward maps. Road and footpath figures: Pune Municipal Corporation prabhag-wise files (roads sheet labelled 2017).",
+  "raw": "data/raw/datameet-pune-electoral-wards-2012.geojson",
+  "date": "Boundaries 2012 to 2017; road figures 2017",
+  "note": "These are old boundaries. They are used because PMC's footpath and road figures are published for these same 76 prabhags. Toilet, bus stop and signal counts per ward were computed by this script.",
+  "license": "CC BY-SA 2.5 India (boundaries)"
+ },
+ {
+  "id": "streetlights",
+  "title": "Streetlights",
+  "count": 0,
+  "status": "coming-soon",
+  "source": "No public streetlight location file found yet in the PMC files we have."
+ },
+ {
+  "id": "parking-lots",
+  "title": "Parking lots",
+  "count": 0,
+  "status": "coming-soon",
+  "raw": "data/raw/pmc-parking-lots-2023-12-04.xls",
+  "source": "Pune Municipal Corporation, parking lots list dated 4 Dec 2023",
+  "note": "The file lists latitude and longitude as 'N.A.' for every row, so it cannot be mapped yet."
+ },
+ {
+  "id": "cycle-tracks",
+  "title": "Cycle tracks",
+  "count": 0,
+  "status": "coming-soon",
+  "raw": "data/raw/pmc-cycle-tracks.xlsx",
+  "source": "Pune Municipal Corporation, cycle tracks list",
+  "note": "The file has road names and lengths only, no map lines."
+ },
+ {
+  "id": "community-bins",
+  "title": "Community bins by admin ward",
+  "count": 0,
+  "status": "coming-soon",
+  "raw": "data/raw/pmc-community-bins-ward-wise.xlsx",
+  "source": "Pune Municipal Corporation, community bins ward-wise",
+  "note": "Counts per admin ward (15 wards). Not joined to the map yet."
+ }
+]

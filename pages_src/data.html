@@ -1,0 +1,22 @@
+<!-- {"title": "Data", "description": "Every public dataset used on Safer Cities Pune, with its source, date and download links.", "nav": "data", "scripts": ["js/data.js"]} -->
+    <div class="wrap section">
+      <h1 data-i18n="data.title">Data</h1>
+      <p class="lead muted" data-i18n="data.lead">Every dataset on this site, where it came from, how old it is, and what we changed. Download the original file or our cleaned version.</p>
+      <p class="note small" data-i18n="data.rules">We never add made-up points. If a file has no usable locations, its layer stays marked "coming soon" until real data is found. Points that fall outside Pune are removed and counted below.</p>
+
+      <section class="section" aria-labelledby="dsets">
+        <h2 id="dsets" data-i18n="data.sets">Public datasets</h2>
+        <div class="grid two" id="datasets"><p class="muted">Loading...</p></div>
+      </section>
+
+      <section class="section" aria-labelledby="reps">
+        <h2 id="reps" data-i18n="data.reports">Citizen reports</h2>
+        <p data-i18n="data.reports.p">Reports are stored in a free Supabase database. Anyone can download them as a CSV from the Insights page. Each row has the type, the note, the pin location, the date and a link to the photo. We never publish anything that identifies the person who sent it.</p>
+        <p><a class="btn secondary" href="/insights#table-h" data-i18n="data.reports.btn">Go to downloads</a></p>
+      </section>
+
+      <section class="section" aria-labelledby="how">
+        <h2 id="how" data-i18n="data.how">How the files are cleaned</h2>
+        <p data-i18n="data.how.p">A small script in the project's code, scripts/build_data.py, reads each original file and writes a smaller cleaned file. Anyone can run it again and get the same result.</p>
+      </section>
+    </div>

@@ -1,0 +1,37 @@
+<!-- {"title": "Safer Cities Pune: report what makes a street feel unsafe", "description": "A free citizen tool for Pune. Report a dark streetlight, a broken footpath or an unsafe bus stop, and see where fixes are needed most.", "nav": "home", "scripts": ["js/home.js"]} -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n="home.title">Help make Pune's streets safer to walk, day and night.</h1>
+        <p class="lead" data-i18n="home.lead">Report a dark streetlight, a broken footpath, a dark bus stop or a missing toilet in under a minute. Every report goes on a public map, next to the city's own data, so planners and neighbours can see what to fix first.</p>
+        <div class="btn-row">
+          <a class="btn big" href="/report" data-i18n="home.cta">Report something</a>
+          <a class="btn big secondary" href="/map" data-i18n="home.seemap">See the map</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="counts-h">
+      <div class="wrap">
+        <h2 id="counts-h" data-i18n="home.counts">Right now</h2>
+        <div class="grid stats" id="counts" aria-live="polite">
+          <div class="stat"><span class="num" id="c-total">...</span><span class="label" data-i18n="home.c.total">reports from citizens</span></div>
+          <div class="stat"><span class="num" id="c-week">...</span><span class="label" data-i18n="home.c.week">in the last 7 days</span></div>
+          <div class="stat"><span class="num" id="c-toilets">...</span><span class="label" data-i18n="home.c.toilets">public toilets on the map (PMC data)</span></div>
+          <div class="stat"><span class="num" id="c-stops">...</span><span class="label" data-i18n="home.c.stops">bus stops on the map (PMPML data)</span></div>
+        </div>
+        <p class="note small" id="not-live" hidden data-i18n="home.notlive">Reporting is not switched on yet. The map and the city data already work.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2 data-i18n="home.why.h">Why fix streets, not warn people</h2>
+          <p data-i18n="home.why.p">A map of "unsafe areas" tells women where not to go. We think the street should change instead. Light, footpaths, toilets, people around and safe crossings make a place feel safe for everyone.</p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="home.how.h">How it works</h2>
+          <p data-i18n="home.how.p">You take a photo, confirm the spot, pick what is wrong. The report shows up on the map and in the insights, grouped by ward. Anyone can download the data and take it to their corporator or ward office.</p>
+        </div>
+      </div>
+    </section>

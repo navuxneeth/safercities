@@ -1,0 +1,27 @@
+<!-- {"title": "Map", "description": "Citizen reports and Pune's public data on one map: toilets, bus stops, signals, footpaths by ward.", "nav": "map", "leaflet": true, "scripts": ["js/map.js"]} -->
+    <h1 class="visually-hidden" data-i18n="map.title">Map of reports and city data</h1>
+    <div class="map-layout">
+      <aside class="layer-panel" aria-label="Map layers">
+        <details open id="layers-details">
+          <summary data-i18n="map.layers">Layers</summary>
+          <h2 data-i18n="map.reports">Citizen reports</h2>
+          <div id="report-layers"></div>
+          <p class="small muted" id="reports-note"></p>
+
+          <h2 data-i18n="map.city">City data</h2>
+          <div id="city-layers"></div>
+          <div id="ward-legend" hidden>
+            <p class="small" style="margin:0.4rem 0 0" data-i18n="map.legend">Roads with usable footpaths, by ward (PMC, 2017)</p>
+            <div class="legend-scale" aria-hidden="true">
+              <span style="background:#e8f3f0"></span><span style="background:#b9dcd5"></span><span style="background:#7fbfb3"></span><span style="background:#3f9a8c"></span><span style="background:#0b6e66"></span>
+            </div>
+            <div class="legend-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+
+          <h2 data-i18n="map.soon">Coming soon</h2>
+          <div id="soon-layers"></div>
+          <p class="small muted"><a href="/data" data-i18n="map.datalink">Where this data comes from</a></p>
+        </details>
+      </aside>
+      <div id="map" role="application" aria-label="Map of Pune with reports and city data"></div>
+    </div>
